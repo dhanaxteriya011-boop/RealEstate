@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'DM Serif Display', Georgia, serif;
+
+  --color-primary-50:  #f0f4ff;
+  --color-primary-100: #e0eaff;
+  --color-primary-200: #c7d7fe;
+  --color-primary-300: #a4bcfd;
+  --color-primary-400: #8098fb;
+  --color-primary-500: #6270f3;
+  --color-primary-600: #4d50e6;
+  --color-primary-700: #3b3ecc;
+  --color-primary-800: #2d2fa3;
+  --color-primary-900: #1e2070;
+
+  --color-dark-50:  #f8fafc;
+  --color-dark-100: #f1f5f9;
+  --color-dark-200: #e2e8f0;
+  --color-dark-300: #cbd5e1;
+  --color-dark-400: #94a3b8;
+  --color-dark-500: #64748b;
+  --color-dark-600: #475569;
+  --color-dark-700: #334155;
+  --color-dark-800: #1e293b;
+  --color-dark-900: #0f172a;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #0f172a;
+  }
+  h1, h2, h3 { font-family: var(--font-display); }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-700 text-white px-6 py-3 font-medium hover:bg-primary-800
+           transition-all duration-200 text-sm tracking-wide;
+  }
+  .btn-outline {
+    @apply border border-primary-700 text-primary-700 px-6 py-3 font-medium
+           hover:bg-primary-700 hover:text-white transition-all duration-200 text-sm;
+  }
+  .input-field {
+    @apply w-full border border-gray-200 px-4 py-3 text-sm focus:outline-none
+           focus:border-primary-700 bg-gray-50 placeholder-gray-400 transition-colors;
+  }
+  .card-shadow {
+    @apply shadow-[0_2px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_4px_30px_rgba(0,0,0,0.14)]
+           transition-shadow duration-300;
+  }
+  .section-title {
+    @apply text-3xl md:text-4xl text-dark-800 mb-2;
+  }
+  .badge {
+    @apply text-xs font-medium px-2.5 py-1 uppercase tracking-wider;
+  }
+}
